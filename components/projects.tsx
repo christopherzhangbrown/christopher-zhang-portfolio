@@ -52,23 +52,23 @@ const projects: ProjectItem[] = [
     tags: ["React", "TypeScript", "Node.js", "Firebase", "Gemini AI"],
     image: "/DatingProfile/dating-profile-home.png",
     blurb: "AI feedback engine for dating photos and bios.",
-    detail: "Face-aware image scoring, bio analysis, and practical profile rewrites.",
+    detail: "It scores each photo on sharpness, lighting and expression, and Gemini suggests rewrites for the bio. Built with two classmates.",
   },
   {
     slug: "04",
     title: "TripPlanner",
     tags: ["TypeScript", "React", "Express.js", "Firebase"],
     image: "/TravelPlanner/travel-planner-home.png",
-    blurb: "Route planning tool with privacy-aware export.",
-    detail: "A* optimization, map overlays, and pseudonymized analytics.",
+    blurb: "Plans a route through several stops on a map.",
+    detail: "A* pathfinding over street data, with weather and activity overlays. Built with a partner for a software engineering course.",
   },
   {
     slug: "05",
     title: "Vision Transformer Evaluation Framework",
     tags: ["Python", "PyTorch", "ViT", "CNNs", "Computer Vision"],
     image: "/DLFinal/DL%20Final%20Poster.png",
-    blurb: "Benchmarking ViT and CNN models.",
-    detail: "Poster-driven evaluation workflow for comparing ViT and CNN variants, metrics, and experimental findings.",
+    blurb: "How a small Vision Transformer compares with a CNN on CIFAR-10.",
+    detail: "The CNN won with 10% of the training data (64% to 55%), and the two were about even with all of it. A four-person deep learning course project.",
   },
 ]
 
