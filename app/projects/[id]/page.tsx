@@ -86,7 +86,7 @@ const projectData: Record<string, ProjectStudy> = {
     research: [
       {
         question: "How often does it get the dive right?",
-        answer: "I tested it on 32 clips where the dive number was already known: three Brown dives off the 3 m, plus elite and college footage. It got 25 right. Five of the seven misses were refusals. Those clips were filmed from the stands with people in the way, so the tracker lost the diver and said so instead of guessing. Twisting dives get marked low confidence, because a camera off to the side has a hard time seeing twists.",
+        answer: "On 118 practice dives already tagged with their code, it files 92 on its own, and all 92 are right. The other 26 are left for the coach, mostly because the tracker lost the diver or the read wasn't sure enough. That's on purpose, since a dive in the wrong folder is worse than one that still needs a tag. I tune against these same dives, so expect new footage to be harder: an earlier version got 25 of 32 in September on a set that was mostly elite and college clips. I'm still working on it, and the goal now is to file more of those 26 without getting any wrong.",
       },
       {
         question: "Where do the checkpoints come from?",
@@ -105,20 +105,36 @@ const projectData: Record<string, ProjectStudy> = {
     tag: "Automation · AI",
     year: "2026",
     problem: "Job hunting means repeatedly scanning career pages, tailoring resumes, and tracking applications by hand, which makes it easy to miss strong roles or spend too long on each application.",
+    demo: [
+      {
+        src: "/AI-Job-Agent/job-agent-review.jpg",
+        alt: "Resume review screen: a checklist of suggested edits labelled Matches your resume or New to your resume, beside the resume with the checked edits highlighted",
+        caption: "Edits that use words already on the resume start checked. Anything new starts unchecked. (Sample data.)",
+      },
+      {
+        src: "/AI-Job-Agent/job-agent-applied.jpg",
+        alt: "Applied Jobs screen: a recruiter email waiting to be matched to an application, above a table of applications and their stages",
+        caption: "Recruiter emails update the tracker. When the match isn't clear, it asks. (Sample data.)",
+      },
+    ],
     contributions: [
-      "Automated monitoring of 110+ company career pages every 15 minutes, diffing against the last snapshot and emailing ranked alerts for new matching roles.",
+      "Automated monitoring of 110+ company job boards every 15 minutes, diffing each against its last snapshot. Claude then screens new postings against a bar I set, and the Today page shows what it skipped and why.",
       "Designed a suggest-and-approve tailoring flow: Claude proposes job-specific edits against a fixed master resume, and only the ones I check off are applied. Used across 150+ applications.",
-      "Labelled every suggestion as grounded or extrapolated deterministically, so an edit that adds a keyword or number the master resume doesn't contain gets flagged before it reaches the checklist.",
+      "Labelled every suggestion deterministically as matching the resume or new to it, so an edit that adds a keyword or number the master resume doesn't contain gets flagged before it reaches the checklist.",
+      "Built Gmail ingestion that moves applications forward from recruiter emails. Claude classifies the email, plain code decides which application it belongs to, and anything uncertain goes to a review queue.",
+      "Made Notion the source of truth for applications, with Google Sheets and Postgres kept in step, and deadlines from emails turned into Notion to-dos.",
+      "Opened a public playground where anyone can try the tailoring flow with their own resume and Anthropic API key.",
     ],
     architecture: [
-      "Next.js UI → Node.js + Express API → node-cron monitor polling ATS APIs",
-      "Claude suggests discrete edits; Cheerio fetches and cleans pasted job descriptions",
-      "PostgreSQL stores jobs, snapshots, resume versions, and application status",
+      "Next.js UI → server-side proxy → Node.js + Express API, deployed as two Railway services",
+      "node-cron every 15 minutes: job board APIs → snapshot diff → filters + Claude → alert email",
+      "Claude suggests discrete edits → I approve → LaTeX renders a one-page PDF",
+      "Gmail → Claude classifies → deterministic matching → Notion, Google Sheets, PostgreSQL",
     ],
-    stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Cheerio", "Claude"],
-    live: "https://web-production-d867c.up.railway.app/playground",
+    stack: ["Next.js 16", "TypeScript", "Node.js", "Express", "PostgreSQL", "Claude", "Playwright", "Cheerio", "LaTeX", "Gmail API", "Notion API", "Google Sheets API", "Railway"],
+    live: "https://job-agent-chris.up.railway.app/playground",
     gallery: [
-      { src: "/AI-Job-Agent/AI-Job-Home.png", alt: "AI Job Hunting Agent resume history dashboard" },
+      { src: "/AI-Job-Agent/job-agent-today.jpg", alt: "AI Job Hunting Agent Today page: new postings with the reason each was emailed or skipped, shown with sample data" },
     ],
   },
   "01": {

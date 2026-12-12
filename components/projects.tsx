@@ -23,7 +23,7 @@ const projects: ProjectItem[] = [
     tags: ["Next.js", "TypeScript", "Capacitor", "Swift", "Python", "RTMPose", "Modal", "Postgres"],
     image: "/DiveVolt/divevolt-compare.jpg",
     blurb: "Diving coaches film every practice, but the clips pile up on an iPad with no names on them and rarely get watched again.",
-    detail: "DiveVolt shows each dive on the pool TV seconds after it happens, then saves it to that diver's folder so they can actually go back and watch it. Brown's diving team is piloting it.",
+    detail: "DiveVolt shows each dive on the pool TV seconds after it happens, then saves it to that diver's folder so they can actually go back and watch it. On 118 practice dives with known codes, it sorted 92 on its own and got all 92 right. I'm still working on the rest. Brown's diving team is piloting it.",
     live: true,
     liveLabel: "Live at divevolt.com",
   },
@@ -40,10 +40,10 @@ const projects: ProjectItem[] = [
   {
     slug: "02",
     title: "AI Job Hunting Agent",
-    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Cheerio", "Claude"],
-    image: "/AI-Job-Agent/AI-Job-Home.png",
-    blurb: "Watches 110+ company career pages every 15 minutes and emails ranked alerts when a matching role opens.",
-    detail: "Claude suggests job-specific resume edits that only apply once I approve them. I have used it across 150+ applications.",
+    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Claude", "Gmail API", "Notion API"],
+    image: "/AI-Job-Agent/job-agent-today.jpg",
+    blurb: "Checks 110+ company job boards every 15 minutes, has Claude weed out the poor fits, and emails me the roles worth a look.",
+    detail: "It suggests resume edits that only apply once I approve them, then reads recruiter emails to keep each application's status current. I have used it across 150+ applications.",
     live: true,
   },
   {
