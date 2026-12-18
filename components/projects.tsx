@@ -47,14 +47,6 @@ const projects: ProjectItem[] = [
     live: true,
   },
   {
-    slug: "03",
-    title: "Dating Profile Analyzer",
-    tags: ["React", "TypeScript", "Node.js", "Firebase", "Gemini AI"],
-    image: "/DatingProfile/dating-profile-home.png",
-    blurb: "AI feedback engine for dating photos and bios.",
-    detail: "It scores each photo on sharpness, lighting and expression, and Gemini suggests rewrites for the bio. Built with two classmates.",
-  },
-  {
     slug: "04",
     title: "TripPlanner",
     tags: ["TypeScript", "React", "Express.js", "Firebase"],

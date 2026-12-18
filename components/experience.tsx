@@ -36,7 +36,7 @@ const experiences: ExperienceItem[] = [
       "Developed and deployed an AI-powered room redesign feature transforming user-uploaded photos into personalized interior designs.",
       "Built a furniture recommendation pipeline using Next.js and TypeScript to match AI-generated redesigns to Amazon listings filtered by user budget and style preferences.",
     ],
-    tags: ["Next.js", "TypeScript", "Clerk", "IMGBB", "Vercel"],
+    tags: ["Next.js", "TypeScript", "Clerk", "Vercel"],
   },
   {
     company: "Full Stack @Brown",

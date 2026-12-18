@@ -231,27 +231,6 @@ const projectData: Record<string, ProjectStudy> = {
       { src: "/TravelPlanner/travel-planner-map-routes.png", alt: "TripPlanner route map" },
     ],
   },
-  "03": {
-    title: "Dating Profile Analyzer",
-    tag: "AI · Vision",
-    year: "2026",
-    problem: "Users needed quick, actionable feedback on profile photos and bios, but most tools were generic and didn’t explain what to improve.",
-    contributions: [
-      "Helped build photo scoring for sharpness, lighting and expression, measured on the detected face.",
-      "Worked on the Gemini bio feedback, which points out what works and suggests rewrites.",
-      "Built the sign-in and dashboard pages on Firebase Authentication and Firestore, on a team of three.",
-    ],
-    architecture: [
-      "React client → Node.js + Express API → Firebase Authentication and Firestore",
-      "face-api (TensorFlow.js) finds the face; sharpness and lighting are measured on that region",
-      "Gemini AI generates rewrite suggestions for profile bios",
-    ],
-    stack: ["React", "TypeScript", "Node.js", "Firebase", "Gemini AI", "TensorFlow.js"],
-    gallery: [
-      { src: "/DatingProfile/dating-profile-home.png", alt: "Dating Profile Analyzer home screen" },
-      { src: "/DatingProfile/dating-profile-dashboard.png", alt: "Dating Profile Analyzer dashboard" },
-    ],
-  },
   "05": {
     title: "Vision Transformer Evaluation Framework",
     tag: "Computer Vision · Research",
@@ -273,7 +252,7 @@ const projectData: Record<string, ProjectStudy> = {
 }
 
 /** Same order as the homepage list, so "next project" follows what the visitor saw. */
-const ORDER = ["06", "01", "02", "03", "04", "05"]
+const ORDER = ["06", "01", "02", "04", "05"]
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
